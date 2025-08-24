@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Elenco Etno-contemporáneo Altiplano</title>
+  <meta name="description" content="Elenco Etno-contemporáneo Altiplano – danza, investigación y producción escénica con enfoque académico, folklórico y científico."/>
+  <meta name="theme-color" content="#0b0c0f"/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Playfair+Display:wght@500;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{--bg:#0b0c0f;--bg-2:#14161b;--silver:#c0c0c0;--silver-soft:#d9d9d9;--accent:#9fb6ff;--glass: rgba(255,255,255,.06);--text:#e7e7e7;--muted:#b9b9b9;--shadow: 0 10px 30px rgba(0,0,0,.35);--radius:18px}
+    *{box-sizing:border-box} html,body{margin:0;padding:0;background:
+      radial-gradient(1200px 600px at 10% -10%, rgba(192,192,192,.15), transparent 60%),
+      radial-gradient(1000px 800px at 110% 10%, rgba(255,255,255,.08), transparent 60%),
+      linear-gradient(180deg, #0b0c0f, #101218 45%, #0e1016); color:var(--text); font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+    header{position:sticky;top:0;z-index:50;backdrop-filter:saturate(140%) blur(8px);background:linear-gradient(180deg, rgba(255,255,255,.05), rgba(255,255,255,.02));border-bottom:1px solid rgba(255,255,255,.08)}
+    .wrap{max-width:1200px;margin:0 auto;padding:0 20px} .nav{display:flex;align-items:center;justify-content:space-between;height:70px}
+    .brand{display:flex;align-items:center;gap:14px;text-decoration:none;color:var(--text)} .logo{width:42px;height:42px;border-radius:50%;background:
+      radial-gradient(circle at 30% 30%, #ffffff 0 2px, #c9c9c9 3px, #9f9f9f 40%, #616161 60%),
+      conic-gradient(from 210deg, #fafafa, #c0c0c0, #8f8f8f, #cfcfcf, #fafafa);box-shadow: inset 0 2px 6px rgba(0,0,0,.35), 0 6px 14px rgba(0,0,0,.35)}
+    .title{font-family:'Playfair Display',serif;font-weight:800;letter-spacing:.3px;font-size:1.05rem} nav ul{display:flex;gap:18px;list-style:none;margin:0;padding:0}
+    nav a{color:var(--silver-soft);text-decoration:none;font-weight:600;padding:10px 12px;border-radius:12px;transition:.25s} nav a:hover{background:rgba(255,255,255,.06);color:#fff}
+    .hero{position:relative;overflow:hidden} .hero .slider{position:relative;height:70vh;min-height:460px;border-radius:0 0 24px 24px;overflow:hidden}
+    .slide{position:absolute;inset:0;background-size:cover;background-position:center;opacity:0;transform:scale(1.05);transition:opacity 1.2s ease, transform 2.5s ease}
+    .slide.active{opacity:1;transform:scale(1)} .hero-overlay{position:absolute;inset:0;background:linear-gradient(180deg, rgba(0,0,0,.55), rgba(0,0,0,.35) 40%, rgba(0,0,0,.75))}
+    .hero-content{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:24px} .kicker{font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--silver);opacity:.9}
+    .hero h1{font-family:'Playfair Display',serif;font-weight:800;font-size:clamp(2.2rem,5vw,4rem);margin:12px 0;line-height:1.12;text-shadow:0 8px 28px rgba(0,0,0,.55)}
+    .subtitle{max-width:900px;color:#eaeaea;opacity:.95} .card{background:linear-gradient(180deg, rgba(255,255,255,.075), rgba(255,255,255,.03));border:1px solid rgba(255,255,255,.12);border-radius:18px;box-shadow:var(--shadow)}
+    section{padding:64px 0} h2{font-family:'Playfair Display',serif;font-weight:800;font-size:clamp(1.6rem,3.6vw,2.4rem);margin:0 0 14px} .sub{color:var(--muted);margin:0 0 22px}
+    .about{display:grid;grid-template-columns:1.3fr .9fr;gap:28px} .about p{line-height:1.7} .silver-accent{height:8px;background:linear-gradient(90deg, rgba(255,255,255,.6), rgba(255,255,255,.15) 35%, rgba(255,255,255,.6) 70%, rgba(255,255,255,.15));border-radius:40px;filter:blur(.2px)}
+    .inclusion{display:grid;grid-template-columns:1fr 1fr;gap:26px} .gallery{display:grid;grid-template-columns:repeat(12,1fr);gap:14px}
+    .g-item{grid-column:span 4;position:relative;overflow:hidden;border-radius:16px;aspect-ratio:4/3;background:#15171c;border:1px solid rgba(255,255,255,.12)}
+    .g-item.large{grid-column:span 8} .g-item img{width:100%;height:100%;object-fit:cover;display:block;filter:contrast(1.02) saturate(1.02)}
+    .g-glow{position:absolute;inset:0;box-shadow:inset 0 0 0 1px rgba(255,255,255,.06), inset 0 -140px 140px -60px rgba(0,0,0,.45);pointer-events:none}
+    .g-item::after{content:'';position:absolute;inset:-20%;transform:rotate(15deg) translateX(-120%);background:linear-gradient(90deg, rgba(255,255,255,0) 0%, rgba(255,255,255,.18) 50%, rgba(255,255,255,0) 100%);filter:blur(4px);mix-blend-mode:screen}
+    .g-item:hover::after{animation:shine 1s ease} .g-item:hover img{transform:scale(1.06)} .g-item img{transition: transform .8s ease}
+    @keyframes shine{from{transform:rotate(15deg) translateX(-130%)} to{transform:rotate(15deg) translateX(130%)}}
+    .pulse{animation:pulseZoom 8s ease-in-out infinite} .pulse:nth-child(2){animation-delay:1.2s} .pulse:nth-child(3){animation-delay:2.4s} .pulse:nth-child(4){animation-delay:3.6s}
+    @keyframes pulseZoom{0%,100%{transform:scale(1)} 50%{transform:scale(1.04)}}
+    .contact{display:grid;grid-template-columns:1.1fr .9fr;gap:26px} form{display:grid;gap:12px}
+    input,textarea{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.18);color:#fff;padding:12px 14px;border-radius:12px;outline:none}
+    textarea{min-height:120px;resize:vertical} .btn{cursor:pointer;background:linear-gradient(180deg, #f4f4f4, #bfbfbf 60%, #a1a1a1);color:#0b0c0f;border:none;padding:12px 16px;border-radius:14px;font-weight:800;letter-spacing:.02em;box-shadow:inset 0 1px 0 #fff, 0 10px 24px rgba(0,0,0,.35);transition: transform .1s ease} .btn:active{transform:translateY(1px)}
+    footer{padding:38px 0 60px;color:var(--muted)} .grid{display:grid;gap:20px} .cols-3{grid-template-columns:repeat(3,1fr)} .muted{color:var(--muted)}
+    @media (max-width:900px){.about,.inclusion,.contact{grid-template-columns:1fr} .g-item,.g-item.large{grid-column:span 6}}
+    @media (max-width:640px){.g-item,.g-item.large{grid-column:span 12} .nav{height:64px} .hero .slider{height:64vh}}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="#inicio" aria-label="Ir al inicio">
+        <span class="logo" aria-hidden="true"></span>
+        <span class="title">Altiplano · Elenco Etno‑contemporáneo</span>
+      </a>
+      <nav aria-label="Principal">
+        <ul>
+          <li><a href="#inicio">Inicio</a></li>
+          <li><a href="#sobre">Sobre</a></li>
+          <li><a href="#galeria">Galería</a></li>
+          <li><a href="#vivo">En Vivo</a></li>
+          <li><a href="#contacto">Contacto</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <section id="inicio" class="hero">
+    <div class="slider" aria-label="Portada con imágenes rotativas" role="region">
+      <div class="slide active" style="background-image:url('assets/img/hero-1.webp');"></div>
+      <div class="slide" style="background-image:url('assets/img/hero-2.webp');"></div>
+      <div class="slide" style="background-image:url('assets/img/hero-3.webp');"></div>
+      <div class="hero-overlay" aria-hidden="true"></div>
+      <div class="hero-content wrap">
+        <div>
+          <div class="kicker">Danza · Investigación · Inclusión</div>
+          <h1>Elenco Etno‑contemporáneo Altiplano</h1>
+          <p class="subtitle">Rescate, promoción y difusión de los caracteres artístico‑culturales de América Latina, con técnica clásica y contemporánea, lenguaje propio y excelencia académica.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="sobre">
+    <div class="wrap">
+      <h2>Sobre el Elenco</h2>
+      <p class="sub">Historia, propósito y enfoque escénico‑académico.</p>
+      <div class="about">
+        <article class="card" style="padding:22px">
+          <div class="silver-accent" aria-hidden="true"></div>
+          <div style="height:14px"></div>
+          <p>El <strong>Elenco Etno‑contemporáneo Altiplano</strong>, rescata, investiga, promociona y difunde los caracteres artístico‑culturales de todas las regiones de América Latina. Su nombre es propio de la época Incaica, justificando la representación artística del total de las vivencias étnicas de los distintos pueblos de América, con un estilo propio y académico en cuanto a expresión corporal se refiere, dominando técnica clásica y contemporánea.</p>
+          <p>Su creación fue por incentivo del <strong>Magíster MILTON A. CRIOLLO T.</strong>, profesional de la Carrera de Licenciatura en Ciencias de la Educación Mención Arte, en el año <strong>2016</strong>. Motivado por su trayectoria de dirección y producción escénica, nacional e internacional, invita a varios bailarines de distintas técnicas dancísticas para conformar el Elenco, unificando estilos, técnicas y vivencias escénicas.</p>
+          <p>El lanzamiento de su propuesta escénica incorpora una técnica novedosa que incluye todo tipo de estilizaciones, admiradas en eventos académicos como cafés de las ciencias y festivales interuniversitarios, llegando a ser considerado uno de los mejores elencos de orden académico en el país.</p>
+        </article>
+        <aside class="card" style="padding:18px;display:grid;align-content:center;gap:14px">
+          <div class="kicker">Ética & Técnica</div>
+          <h3 style="font-family:'Playfair Display',serif;margin:0">Clásico · Contemporáneo · Folklórico</h3>
+          <p class="muted">Entrenamiento técnico con mirada científica y sensibilidad social.</p>
+          <ul class="muted" style="margin:0 0 0 20px;line-height:1.8">
+            <li>Lenguaje corporal propio</li>
+            <li>Investigación y rescate cultural</li>
+            <li>Producción escénica de alto nivel</li>
+          </ul>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section id="inclusion">
+    <div class="wrap">
+      <h2>Inclusión Intergeneracional</h2>
+      <p class="sub">Elenco Senior Altiplano y líneas de vinculación social.</p>
+      <div class="inclusion">
+        <article class="card" style="padding:22px">
+          <p>Tras un año de representación a la Universidad de Guayaquil, el Elenco Altiplano amplía su cobertura y vincula el eje transversal de la <strong>Inclusión</strong> con su producción. Nace así el <strong>Elenco Senior Altiplano</strong>, integrado por personas adultas mayores jubiladas, de distintos ámbitos laborales, incluso exdocentes de la Universidad de Guayaquil, con destacadas actitudes y aptitudes escénicas.</p>
+          <p>Esta propuesta artística de inclusión y magnificencia escénica abarca el vínculo entre lo académico y lo social, siendo la única organización artística universitaria en Ecuador con <strong>carácter intergeneracional</strong>, rescatando el valor sociocultural y concienciando que no hay distinción étnica, social, regional, física, generacional ni cognitiva para ser productivos.</p>
+          <p>Nuestra organización evalúa ampliar cobertura hacia <em>grupos sociales con discapacidades específicas, no degenerativas</em>.</p>
+        </article>
+        <aside class="card" style="padding:22px;display:grid;gap:10px">
+          <div class="kicker">Expansión</div>
+          <p>“Actualmente, se apertura el Elenco Etnocontemporáneo Altiplano en <strong>Ambato</strong>, profundizando sus esquemas de diversificación <em>Folklórico‑Académico‑Científico</em>”.</p>
+          <div class="silver-accent" aria-hidden="true"></div>
+          <div class="grid cols-3">
+            <div><div class="muted">Ejes</div><strong>Académico</strong></div>
+            <div><div class="muted">Ejes</div><strong>Social</strong></div>
+            <div><div class="muted">Ejes</div><strong>Científico</strong></div>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section id="galeria">
+    <div class="wrap">
+      <h2>Galería</h2>
+      <p class="sub">Animaciones automáticas y resaltado tipo “Hollywood”.</p>
+      <div class="gallery">
+        <figure class="g-item large"><img loading="lazy" src="assets/img/gal-1.webp" alt="Galería Altiplano 1"/><span class="g-glow"></span></figure>
+        <figure class="g-item"><img loading="lazy" src="assets/img/gal-2.webp" alt="Galería Altiplano 2"/><span class="g-glow"></span></figure>
+        <figure class="g-item"><img loading="lazy" src="assets/img/gal-3.webp" alt="Galería Altiplano 3"/><span class="g-glow"></span></figure>
+        <figure class="g-item"><img loading="lazy" src="assets/img/gal-4.webp" alt="Galería Altiplano 4"/><span class="g-glow"></span></figure>
+        <figure class="g-item"><img loading="lazy" src="assets/img/gal-5.webp" alt="Galería Altiplano 5"/><span class="g-glow"></span></figure>
+        <figure class="g-item large"><img loading="lazy" src="assets/img/gal-6.webp" alt="Galería Altiplano 6"/><span class="g-glow"></span></figure>
+        <figure class="g-item"><img loading="lazy" src="assets/img/gal-7.webp" alt="Galería Altiplano 7"/><span class="g-glow"></span></figure>
+        <figure class="g-item"><img loading="lazy" src="assets/img/gal-8.webp" alt="Galería Altiplano 8"/><span class="g-glow"></span></figure>
+        <figure class="g-item"><img loading="lazy" src="assets/img/gal-9.webp" alt="Galería Altiplano 9"/><span class="g-glow"></span></figure>
+      </div>
+    </div>
+  </section>
+
+  
+  <section id="vivo">
+    <div class="wrap">
+      <h2>Presentación en Vivo</h2>
+      <p class="sub">Sección especial con video destacado.</p>
+      <div class="card" style="padding:18px">
+        <video controls preload="metadata" style="width:100%; border-radius:14px; outline:none; display:block; background:#111">
+          <!-- Sube un .mp4 (H.264) como assets/video/presentacion.mp4 para compatibilidad completa -->
+          <source src="assets/video/presentacion.mp4" type="video/mp4">
+          <source src="assets/video/IMG_1521.MOV" type="video/quicktime">
+          Tu navegador no puede reproducir el video. <a href="assets/video/IMG_1521.MOV">Descargar .MOV</a>
+        </video>
+      </div>
+    </div>
+  </section>
+
+
+  <section id="contacto">
+    <div class="wrap">
+      <h2>Contacto</h2>
+      <p class="sub">Producciones, presentaciones, talleres y alianzas.</p>
+      <div class="contact">
+        <form class="card" style="padding:22px" action="mailto:elencoaltiplano@gmail.com" method="post" enctype="text/plain">
+          <label for="nombre">Nombre</label>
+          <input id="nombre" name="Nombre" type="text" placeholder="Tu nombre" required>
+          <label for="correo">Correo</label>
+          <input id="correo" name="Correo" type="email" placeholder="tu@email.com" required>
+          <label for="mensaje">Mensaje</label>
+          <textarea id="mensaje" name="Mensaje" placeholder="Cuéntanos tu requerimiento" required></textarea>
+          <button class="btn" type="submit">Enviar consulta</button>
+          <small class="muted">Al enviar, se abrirá tu cliente de correo predeterminado.</small>
+        </form>
+        <aside class="card" style="padding:22px;display:grid;gap:14px">
+          <div class="kicker">Datos directos</div>
+          <div style="display:grid;gap:10px">
+            <div><strong>Correo:</strong> <a href="mailto:elencoaltiplano@gmail.com" style="color:#fff;text-decoration:underline">elencoaltiplano@gmail.com</a></div>
+            <div><strong>Teléfono:</strong> <a href="tel:+593999023568" style="color:#fff;text-decoration:underline">099 902 3568</a></div>
+            <div><strong>TikTok:</strong> <a href="https://www.tiktok.com/@e..e..altiplano" target="_blank" rel="noopener" style="color:#fff;text-decoration:underline">@e..e..altiplano</a></div>
+          </div>
+          <div class="silver-accent" aria-hidden="true"></div>
+          <p class="muted">Para prensa y programación académica, incluir fechas tentativas y requerimientos técnicos.</p>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="wrap" style="display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap">
+      <div>© <span id="year"></span> Altiplano · Elenco Etno‑contemporáneo</div>
+      <div class="muted">Diseño artístico en paleta <em>plateada</em>.</div>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+    const slides = Array.from(document.querySelectorAll('.slide')); let index = 0;
+    function show(i){slides.forEach((s,idx)=> s.classList.toggle('active', idx===i));}
+    function next(){ index=(index+1)%slides.length; show(index); }
+    setInterval(next, 5200);
+    const obs = new IntersectionObserver((e)=>{ e.forEach(x=>{ if(x.isIntersecting) x.target.classList.add('pulse'); })}, {threshold:.2});
+    document.querySelectorAll('.g-item').forEach(el=>obs.observe(el));
+  </script>
+</body>
+</html>
